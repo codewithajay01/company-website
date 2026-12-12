@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modern, professional and responsive website">
+  <title>Ajay Home Privated Company</title>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #64748b;
+      --primary: #635bff;
+      --border: #e2e8f0;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --card: #151e30;
+      --text: #f1f5f9;
+      --muted: #a3b1c6;
+      --border: #29354a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background .3s, color .3s;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(1120px, 90%); margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo { font-size: 27px; font-weight: 800; color: var(--primary); }
+    .nav-links { display: flex; gap: 25px; align-items: center; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      cursor: pointer;
+      transition: transform .2s, opacity .2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); opacity: .9; }
+    .theme-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at top, #635bff20, transparent 60%);
+    }
+
+    .hero-content { max-width: 800px; margin: auto; padding: 85px 0; }
+    .tag {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 30px;
+      background: #635bff15;
+      color: var(--primary);
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+
+    h1 { font-size: clamp(38px, 7vw, 70px); line-height: 1.12; letter-spacing: -2px; }
+    h1 span { color: var(--primary); }
+    .hero p { max-width: 600px; margin: 24px auto; color: var(--muted); font-size: 18px; }
+    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+    section { padding: 85px 0; scroll-margin-top: 70px; }
+    .section-heading { text-align: center; max-width: 650px; margin: 0 auto 45px; }
+    .section-heading h2 { font-size: clamp(29px, 4vw, 42px); margin-bottom: 12px; }
+    .section-heading p, .muted { color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 18px;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+    .service-icon { font-size: 35px; margin-bottom: 14px; }
+    .card h3 { margin-bottom: 10px; font-size: 21px; }
+    .card p { color: var(--muted); }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-visual {
+      min-height: 310px;
+      display: grid;
+      place-items: center;
+      border-radius: 25px;
+      font-size: 100px;
+      background: linear-gradient(135deg, #635bff25, #06b6d420);
+      border: 1px solid var(--border);
+    }
+
+    .about h2 { font-size: 38px; line-height: 1.2; margin-bottom: 18px; }
+    .about p { color: var(--muted); margin-bottom: 16px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 28px; }
+    .stats strong { display: block; color: var(--primary); font-size: 26px; }
+    .stats span { color: var(--muted); font-size: 14px; }
+
+    .contact-wrap {
+      max-width: 720px;
+      margin: auto;
+      padding: 30px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-weight: 600; font-size: 14px; }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, textarea:focus { border-color: var(--primary); }
+    textarea { min-height: 130px; resize: vertical; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .menu-toggle { display: none; }
+    .notice { color: var(--muted); font-size: 13px; margin-top: 12px; }
+
+    @media (max-width: 760px) {
+      .menu-toggle { display: inline-block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 22px 5%;
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links.open { display: flex; }
+      .grid { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; }
+      .about-visual { min-height: 220px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      section { padding: 65px 0; }
+      .hero { min-height: 500px; }
+      h1 { letter-spacing: -1px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- <center> <img src="AJAY LOGO2.jpg" alt="logo" width="300"></center> -->
+   <center><img src="ajaylogo.png" alt="logo" width="300"></center>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">Ajay Company</a>
+
+      <button class="btn theme-btn menu-toggle" id="menuBtn"
+        aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button class="btn theme-btn" id="themeBtn" type="button"
+          aria-label="Toggle dark mode">🌙 Theme</button>
+      </div>
+    </nav>
+  </header>
+ 
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <span class="tag">✦ Welcome to the Our future</span>
+        <h1>Build Something <span>Amazing.</span></h1>
+        <p>
+          Hum aapke ideas ko beautiful digital experiences mein badalte hain.
+          Fast, modern aur har device ke liye responsive.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#services">Explore Services →</a>
+          <a class="btn theme-btn" href="#contact">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Our Services</h2>
+          <p>Ajay Company ko grow karne ke liye modern digital solutions.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="service-icon">🎨</div>
+            <h3>Web Design</h3>
+            <p>Clean, attractive aur user-friendly website designs.</p>
+          </article>
+
+          <article class="card">
+            <div class="service-icon">💻</div>
+            <h3>Development</h3>
+            <p>Modern frontend development aur responsive layouts.</p>
+          </article>
+
+          <article class="card">
+            <div class="service-icon">🚀</div>
+            <h3>Optimization</h3>
+            <p>Better performance aur smooth user experience ke liye design.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about">
+        <div class="about-visual" aria-label="Creative digital workspace">🚀</div>
+        <div>
+          <span class="tag">About Ajay Company</span>
+          <h2>Ideas ko reality mein badlein.</h2>
+          <p>
+            Ajay Company ek sample digital brand hai jo creativity aur technology
+            ko combine karta hai. jisse se ape apne lifestyle ko new look de sakta ho
+          </p>
+          <p>
+            
+          </p>
+          <div class="stats">
+            <div><strong>100%</strong><span>Responsive layout</span></div>
+            <div><strong>24/7</strong><span>Online presence</span></div>
+            <div><strong>3+</strong><span>Service sections</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Let's Talk</h2>
+          <p>Apne project ke baare mein humein message bhejein.</p>
+        </div>
+
+        <div class="contact-wrap">
+          <form id="contactForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Ajay Yadav</label>
+                <input id="name" name="name" placeholder="Ajay Yadav" required>
+              </div>
+
+              <div class="field">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email"
+                  placeholder="you@example.com" required>
+              </div>
+
+              <div class="field full">
+                <label for="subject">Subject</label>
+                <input id="subject" name="subject"
+                  placeholder="How can we help?">
+              </div>
+
+              <div class="field full">
+                <label for="message">Message</label>
+                <textarea id="message" name="message"
+                  placeholder="Write your message..." required></textarea>
+              </div>
+            </div>
+
+            <button class="btn" type="submit">Prepare Message →</button>
+            <p class="notice" id="formStatus" role="status">
+              Demo form: message bhejne ke liye email app khulega.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <img src="ajay 1.png" alt="photo" width="300">
+      <p><H5>FOUNDER</H5>Mr Ajay yadav </p>
+      <p>{Success isn't built overnight; it is the compounding result of daily discipline and the refusal to quit when things get tough}</p>
+      <p>© <span id="year"></span> Ajay company All rights reserved.</p>
+      <p>Ajay with ❤️ for your next big idea.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    const themeBtn = document.getElementById("themeBtn");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      themeBtn.textContent = isDark ? "☀️ Light Mode" : "🌙 Theme";
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const name = data.get("name");
+      const email = data.get("email");
+      const subject = data.get("subject") || "Website enquiry";
+      const message = data.get("message");
+
+      const body =
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\nMessage:\n" + message;
+
+      document.getElementById("formStatus").textContent =
+        "Email app kholne ki koshish ho rahi hai. Apna email address code mein set karein.";
+
+      // Replace with your actual business email.
+      const businessEmail = "your-email@example.com";
+
+      window.location.href =
+        "mailto:" + businessEmail +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>
+
